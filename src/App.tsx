@@ -54,7 +54,7 @@ export default function App() {
       document.getElementById(section.id),
     ).filter((el): el is HTMLElement => el !== null);
 
-    if (elements.length === 0) {
+    if (elements.length === 0 || typeof IntersectionObserver === 'undefined') {
       return;
     }
 
@@ -84,9 +84,9 @@ export default function App() {
       return;
     }
 
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     target.scrollIntoView({
       behavior: prefersReducedMotion ? 'auto' : 'smooth',
@@ -94,7 +94,11 @@ export default function App() {
     });
 
     setActiveSectionId(sectionId);
-    window.history.replaceState(null, '', `#${sectionId}`);
+    try {
+      window.history.replaceState(null, '', `#${sectionId}`);
+    } catch {
+      // Ignore history restrictions in sandboxed environments
+    }
   }, []);
 
   return (
