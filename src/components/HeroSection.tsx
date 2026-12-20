@@ -1,16 +1,14 @@
+import {useState} from 'react';
+import {HERO_STUDY_KIT_DATA_URL} from '../assets/heroStudyKitData';
+
 interface HeroSectionProps {
   onStartTrial: () => void;
   isDark: boolean;
 }
 
-function createHeroPlaceholderSrc(isDark: boolean): string {
-  const bg = isDark ? '#1e293b' : '#f8fafc';
-  const fg = isDark ? '#cbd5e1' : '#4b5563';
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="${bg}"/><text x="400" y="300" fill="${fg}" font-family="Noto Sans KR, sans-serif" font-size="24" text-anchor="middle" dominant-baseline="middle">대표 이미지 자리 (4:3)</text></svg>`;
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-}
+export function HeroSection({onStartTrial}: HeroSectionProps) {
+  const [imageError, setImageError] = useState(false);
 
-export function HeroSection({onStartTrial, isDark}: HeroSectionProps) {
   return (
     <div className="mx-auto max-w-[1080px] px-4 min-[768px]:px-8">
       <div className="grid grid-cols-1 gap-6 min-[601px]:grid-cols-12 min-[601px]:grid-rows-[auto_auto] min-[601px]:gap-x-12 min-[601px]:gap-y-6">
@@ -25,14 +23,21 @@ export function HeroSection({onStartTrial, isDark}: HeroSectionProps) {
 
         <div className="min-[601px]:col-span-6 min-[601px]:col-start-7 min-[601px]:row-span-2 min-[601px]:row-start-1 min-[601px]:self-center">
           <div className="overflow-hidden rounded-lg border border-[#e2e8f0] bg-[#f8fafc] dark:border-[#334155] dark:bg-[#1e293b]">
-            <img
-              src={createHeroPlaceholderSrc(isDark)}
-              width={800}
-              height={600}
-              alt="책상에서 통학길까지 이어지는 A+ PACK 대학생 올인원 학습 키트 대표 이미지 자리"
-              referrerPolicy="no-referrer"
-              className="block aspect-[4/3] w-full max-w-full object-cover"
-            />
+            {imageError ? (
+              <div className="flex aspect-[4/3] w-full items-center justify-center px-6 text-center text-base text-[#4b5563] dark:text-[#cbd5e1]">
+                A+ PACK 대학생 올인원 학습 키트
+              </div>
+            ) : (
+              <img
+                src={HERO_STUDY_KIT_DATA_URL}
+                width={800}
+                height={600}
+                alt="햇살이 드는 대학 캠퍼스 창가 책상에서 스마트폰 포커스 타이머와 태블릿 강의 필기, 노트를 함께 활용해 공부하는 대학생의 A+ PACK 학습 장면"
+                referrerPolicy="no-referrer"
+                onError={() => setImageError(true)}
+                className="block aspect-[4/3] w-full max-w-full object-cover"
+              />
+            )}
           </div>
         </div>
 
